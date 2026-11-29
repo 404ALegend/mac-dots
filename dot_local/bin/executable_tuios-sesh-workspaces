@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+session=${TUIOS_SESSION:?TUIOS session required}
+
+tuios set-workspace-name --session "$session" 1 shell
+tuios set-workspace-name --session "$session" 2 omp
+tuios set-workspace-name --session "$session" 3 nvim
+
+omp_pane=$(tuios new-window --session "$session" --workspace 2 --cwd "$PWD" --no-focus --print-id)
+nvim_pane=$(tuios new-window --session "$session" --workspace 3 --cwd "$PWD" --no-focus --print-id)
+tuios send-text --session "$session" --window "$omp_pane" 'omp
+'
+tuios send-text --session "$session" --window "$nvim_pane" 'nvim
+'

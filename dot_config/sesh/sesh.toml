@@ -17,6 +17,7 @@ preview = true
 preview_border = "none"
 
 [default_session]
+startup_command = '"$HOME/.local/bin/tuios-sesh-workspaces"'
 preview_command = "eza --all --git --icons --color=always {}"
 
 [[session]]
@@ -28,7 +29,6 @@ alias = "dev"
 name = "base dotfiles"
 path = "~/.local/share/chezmoi"
 alias = "dot"
-startup_command = 'tuios split-window right --cwd "$PWD" -- omp'
 
 
 [[session]]
