@@ -11,5 +11,5 @@ omp_pane=$(tuios new-window --session "$session" --workspace 2 --cwd "$PWD" --no
 nvim_pane=$(tuios new-window --session "$session" --workspace 3 --cwd "$PWD" --no-focus --print-id)
 tuios send-text --session "$session" --window "$omp_pane" 'omp
 '
-tuios send-text --session "$session" --window "$nvim_pane" 'nvim .
+tuios send-text --session "$session" --window "$nvim_pane" 'nvim "$PWD"
 '
