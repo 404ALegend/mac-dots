@@ -34,6 +34,15 @@ chpwd () {
     eza -1   --icons=auto
 }
 
+# Let programs set their own titles; restore the directory at each shell prompt.
+if [[ -n "$TUIOS_PANE_ID" ]]; then
+    autoload -Uz add-zsh-hook
+    tuios-directory-title() {
+        printf '\e]0;%s\a' "${PWD:t}"
+    }
+    add-zsh-hook precmd tuios-directory-title
+fi
+
 # ZSH plugins
 zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
