@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+message_file=$1
+repo_root=$(git rev-parse --show-toplevel 2>/dev/null || exit 0)
+
+case $repo_root in
+  "$HOME/.local/share/chezmoi"|"$HOME/.local/share/chezmoi-personal") ;;
+  *) exit 0 ;;
+esac
+
+# Merge commits use Git's generated message.
+if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+  exit 0
+fi
+
+# A non-comment body records the reason for the change.
+if sed '1d; /^[[:space:]]*#/d; /^[[:space:]]*$/d' "$message_file" | grep -q .; then
+  exit 0
+fi
+
+printf '%s\n' 'Commit message needs a rationale body.' >&2
+printf '%s\n' 'Add a blank line after the summary, then write: Why: <reason for this change>.' >&2
+exit 1

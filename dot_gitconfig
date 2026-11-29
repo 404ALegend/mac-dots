@@ -4,6 +4,12 @@
     pager = delta
     hooksPath = ~/.config/git/hooks
 
+[includeIf "gitdir:~/.local/share/chezmoi/.git"]
+    path = ~/.gitconfig-dotfiles
+
+[includeIf "gitdir:~/.local/share/chezmoi-personal/.git"]
+    path = ~/.gitconfig-dotfiles
+
 [init]
     defaultBranch = main
 

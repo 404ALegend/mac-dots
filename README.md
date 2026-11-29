@@ -32,6 +32,17 @@ brew trust --tap abue-ammar/tinycast
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}" brew bundle --global
 ```
 
+## Commit messages
+
+Every non-merge commit in this repository and `mac-dots-personal` needs a rationale body:
+
+```sh
+git commit -m "Add database command tools" \
+  -m "Why: Local database work needs shared command-line clients."
+```
+
+The rationale preserves the decision, risk, or problem behind a change after its code no longer explains it.
+
 ## Personal overlay
 
 On a personal Mac, initialize the private overlay after the public base:
