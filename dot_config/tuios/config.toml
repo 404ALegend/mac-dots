@@ -44,6 +44,17 @@ window_button_zoom = true
 [keybindings]
 preset = "tmux"
 
+[keybindings.prefix_mode]
+prev_agent = []
+
+[[keybindings.command]]
+key = "prefix+K"
+type = "popup"
+command = "sesh picker"
+description = "Sesh session picker"
+width = "80%"
+height = "90%"
+
 [[keybindings.command]]
 key = "prefix+alt+o"
 type = "pane"
