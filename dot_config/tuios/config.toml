@@ -44,6 +44,19 @@ window_button_zoom = true
 [keybindings]
 preset = "tmux"
 
+[keybindings.layout]
+toggle_tiling = []
+
+[keybindings.window_prefix]
+toggle_tiling = []
+
+[keybindings.tuios_prefix]
+prefix_toggle_tiling = []
+
+[workspaces]
+new_window_when_empty = true
+return_when_empty = false
+
 [keybindings.prefix_mode]
 prev_agent = []
 
