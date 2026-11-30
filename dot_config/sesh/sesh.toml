@@ -26,6 +26,10 @@ path = "~/Developer"
 alias = "dev"
 
 [[session]]
+name = "laravel-budgeting-prototype"
+path = "~/Developer/laravel-budgeting-prototype"
+
+[[session]]
 name = "base dotfiles"
 path = "~/.local/share/chezmoi"
 alias = "dot"
