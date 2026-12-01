@@ -35,6 +35,7 @@ yazi = "latest"
 "aqua:ip7z/7zip" = "latest"
 "npm:@todoist/cli" = "latest"
 tuios = "latest"
+glow = "latest"
 
 # Heavy, project-local tools. Enable these only in a project configuration.
 # dotnet = "latest"
